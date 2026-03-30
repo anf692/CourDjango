@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Message de contact</h1>
+    {% if message %}
+        <ul>
+            {% for msg in message %}
+                <li>
+                    <strong>De: </strong> 
+                    {{ msg.nom }}  {{ msg.email }} <br>
+
+                    <strong>Date: </strong>
+                    {{ msg.created_at }} <br>
+
+                    <strong>Message: </strong>
+                    {{ msg.message }} <br>
+                    
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun message disponible.</p>
+    {% endif %}
+{% endblock %}

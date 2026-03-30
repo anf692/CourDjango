@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %} 
+    <h1>Bienvenue sur notre site</h1>
+    <p>Bonjour {{ nom|upper }}</p>
+    <p>Vous avez {{ ages }} ans.</p>
+    <p>Vos Couleurs {{ couleurs|length }} préférées:</p>
+    <ul>
+        {% for couleur in couleurs %}
+            <li>{{ couleur }}</li>
+        {% empty %}
+            <li>Aucune couleur préférée</li>
+        {% endfor %}
+    </ul>
+    <p>
+        {% if est_etudiant %}
+            Vous êtes étudiant a Simplon.
+        {% else %}
+            Vous n'êtes pas étudiant.
+        {% endif %}
+    </p>
+
+{% endblock %}
